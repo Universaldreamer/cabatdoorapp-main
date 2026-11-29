@@ -1,0 +1,16 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /private
+Disallow: /api/*
+
+# Host
+Host: https://cabatdoor.com
+
+# Sitemaps
+Sitemap: https://cabatdoor.com/sitemap.xml
+Sitemap: https://cabatdoor.com/sitemap-bihar.xml
+Sitemap: https://cabatdoor.com/sitemap-jharkhand.xml
+Sitemap: https://cabatdoor.com/sitemap-up.xml
+Sitemap: https://cabatdoor.com/sitemap-west-bengal.xml

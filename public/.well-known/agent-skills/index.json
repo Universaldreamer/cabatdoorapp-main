@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agentskills.io/schema/v0.2.0/index.json",
+  "skills": [
+    {
+      "name": "FareLookup",
+      "type": "api",
+      "description": "Look up outstation cab fares in Bihar, UP, West Bengal, and Jharkhand.",
+      "url": "https://www.cabatdoor.com/api/fare",
+      "sha256": "pending_generation"
+    },
+    {
+      "name": "BookingInfo",
+      "type": "doc",
+      "description": "Information about how to book a cab via WhatsApp.",
+      "url": "https://www.cabatdoor.com/llms.txt",
+      "sha256": "pending_generation"
+    }
+  ]
+}

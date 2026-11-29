@@ -1,0 +1,128 @@
+openapi: 3.1.0
+info:
+  title: CabAtDoor Fare API
+  description: |
+    Public read-only API to look up outstation cab fares across Bihar, Uttar Pradesh,
+    West Bengal, and Jharkhand. Use city slugs (e.g. "patna", "gaya", "lucknow").
+  version: "1.0.0"
+  contact:
+    name: CabAtDoor Support
+    email: support@cabatdoor.com
+    url: https://www.cabatdoor.com/contact
+servers:
+  - url: https://www.cabatdoor.com/api
+    description: Production API
+  - url: https://www.cabatdoor.com/api
+    description: Production API
+    x-payment-info:
+      facilitator: "https://facilitator.cabatdoor.com"
+      methods: ["stripe", "upi", "cash"]
+      currency: "INR"
+
+paths:
+  /fare:
+    get:
+      operationId: getFare
+      summary: Get cab fare between two cities
+      description: |
+        Returns the estimated cab fare, distance, travel time, and all vehicle options
+        for a given city-to-city route. Also returns a pre-filled WhatsApp booking link.
+      parameters:
+        - name: from
+          in: query
+          required: true
+          description: Slug of the departure city (e.g. "patna", "lucknow")
+          schema:
+            type: string
+            example: patna
+        - name: to
+          in: query
+          required: true
+          description: Slug of the destination city (e.g. "gaya", "varanasi")
+          schema:
+            type: string
+            example: gaya
+        - name: type
+          in: query
+          required: false
+          description: Cab type. Options: dzire, sedan, suv, innova. Defaults to dzire.
+          schema:
+            type: string
+            enum: [dzire, sedan, suv, innova]
+            default: dzire
+      responses:
+        "200":
+          description: Fare information for the requested route
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  from:
+                    type: string
+                    example: Patna
+                  fromSlug:
+                    type: string
+                    example: patna
+                  to:
+                    type: string
+                    example: Gaya
+                  toSlug:
+                    type: string
+                    example: gaya
+                  distanceKm:
+                    type: number
+                    example: 120
+                  distanceText:
+                    type: string
+                    example: "120 km"
+                  durationText:
+                    type: string
+                    example: "2.5 hrs"
+                  cabType:
+                    type: string
+                    example: dzire
+                  ratePerKm:
+                    type: number
+                    example: 10
+                  estimatedFare:
+                    type: number
+                    example: 1200
+                  currency:
+                    type: string
+                    example: INR
+                  allOptions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        cabType:
+                          type: string
+                        ratePerKm:
+                          type: number
+                        estimatedFare:
+                          type: number
+                        currency:
+                          type: string
+                  bookingUrl:
+                    type: string
+                    example: "https://www.cabatdoor.com/cab-from-patna-to-gaya"
+                  whatsappBooking:
+                    type: string
+                    example: "https://wa.me/917654466209?text=Book+cab..."
+                  note:
+                    type: string
+                    example: "Toll charges and state taxes are paid separately by the passenger."
+                  provider:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      phone:
+                        type: string
+                      website:
+                        type: string
+        "400":
+          description: Missing or invalid parameters
+        "404":
+          description: City or route not found

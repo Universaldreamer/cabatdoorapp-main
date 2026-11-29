@@ -1,0 +1,22 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.cabatdoor.com/api/fare",
+      "rel": "service-desc",
+      "href": "https://www.cabatdoor.com/.well-known/openapi.yaml",
+      "type": "application/yaml"
+    },
+    {
+      "anchor": "https://www.cabatdoor.com/api/fare",
+      "rel": "service-doc",
+      "href": "https://www.cabatdoor.com/llms.txt",
+      "type": "text/plain"
+    },
+    {
+      "anchor": "https://www.cabatdoor.com/api/fare",
+      "rel": "status",
+      "href": "https://www.cabatdoor.com/api/health",
+      "type": "application/json"
+    }
+  ]
+}

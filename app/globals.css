@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-roboto-mono);
+  --font-heading: var(--font-outfit);
+
+  /* Custom colors from your design system */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Dashboard colors */
+  --color-dashboard-violet: var(--dashboard-violet);
+  --color-dashboard-indigo: var(--dashboard-indigo);
+  --background-image-dashboard-gradient: var(--dashboard-gradient);
+
+  /* Radius values */
+  --radius-sm: calc(var(--radius) - 0.25rem);
+  --radius-md: calc(var(--radius) - 0.125rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.5rem);
+  --radius-3xl: calc(var(--radius) + 1rem);
+
+  /* Sidebar colors */
+  --color-sidebar: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 1rem; /* Premium rounded looks */
+
+  /* Uber-Inspired Light Mode (High Contrast & Whitespace) */
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 0%); /* Deep absolute black for Uber look */
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 0%);
+
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 0%);
+
+  /* Uber Primary: Golden Taxi Yellow (CabAtDoor Brand) - Shifted for WCAG Contrast */
+  --primary: hsl(40 100% 40%);    /* Darker Gold for 4.5:1 text contrast on white */
+  --primary-foreground: hsl(0 0% 100%); /* White text on Dark Gold */
+
+  /* Uber Secondary: Deep Brand Blue */
+  --secondary: hsl(221 83% 40%);      
+  --secondary-foreground: hsl(0 0% 100%);
+
+  /* Dashboard Colors */
+  --dashboard-violet: hsl(250 89% 60%);
+  --dashboard-indigo: hsl(230 80% 50%);
+  --dashboard-gradient: linear-gradient(135deg, var(--dashboard-indigo) 0%, var(--dashboard-violet) 100%);
+
+  /* Muted colors */
+  --muted: hsl(210 20% 96%);
+  --muted-foreground: hsl(0 0% 40%);
+
+  /* Accent */
+  --accent: hsl(45 100% 50% / 0.1);         
+  --accent-foreground: hsl(45 100% 50%);
+
+  /* Destructive */
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(210 20% 98%);
+
+  --border: hsl(0 0% 92%);
+  --input: hsl(0 0% 92%);
+  --ring: hsl(45 100% 50%);
+
+  /* Uber Shadows & Effects */
+  --glow-primary: 0 0.25rem 0.875rem rgba(245, 158, 11, 0.4);
+  --card-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+  --hover-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.08);
+  --glass-effect: rgba(255, 255, 255, 0.9);
+
+  /* Sidebar variables */
+  --sidebar-background: hsl(0 0% 100%);
+  --sidebar-foreground: hsl(222.2 84% 4.9%);
+  --sidebar-primary: hsl(45 93% 47%);
+  --sidebar-primary-foreground: hsl(222.2 47.4% 11.2%);
+  --sidebar-accent: hsl(210 40% 96.1%);
+  --sidebar-accent-foreground: hsl(222.2 47.4% 11.2%);
+  --sidebar-border: hsl(214.3 31.8% 91.4%);
+  --sidebar-ring: hsl(221.2 83.2% 53.3%);
+}
+
+.dark {
+  /* Modern Dark Mode - Deep Navy Blue */
+  --background: hsl(222.2 84% 4.9%);
+  --foreground: hsl(210 40% 98%);
+
+  --card: hsl(222.2 84% 4.9%);
+  --card-foreground: hsl(210 40% 98%);
+
+  --popover: hsl(222.2 84% 4.9%);
+  --popover-foreground: hsl(210 40% 98%);
+
+  --primary: hsl(45 93% 47%);
+  --primary-foreground: hsl(222.2 84% 4.9%);
+
+  --secondary: hsl(217.2 32.6% 17.5%);
+  --secondary-foreground: hsl(210 40% 98%);
+
+  /* Dashboard Branded Colors Dark */
+  --dashboard-violet: hsl(250 89% 65%);
+  --dashboard-indigo: hsl(230 80% 55%);
+
+  --muted: hsl(217.2 32.6% 17.5%);
+  --muted-foreground: hsl(215 20.2% 65.1%);
+
+  --accent: hsl(217.2 32.6% 17.5%);
+  --accent-foreground: hsl(210 40% 98%);
+
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(210 40% 98%);
+
+  --border: hsl(217.2 32.6% 17.5%);
+  --input: hsl(217.2 32.6% 17.5%);
+  --ring: hsl(224.3 76.3% 48%);
+
+  --glass-effect: rgba(10, 15, 30, 0.6);
+
+  /* Sidebar variables dark */
+  --sidebar-background: hsl(222.2 84% 4.9%);
+  --sidebar-foreground: hsl(210 40% 98%);
+  --sidebar-primary: hsl(45 93% 47%);
+  --sidebar-primary-foreground: hsl(222.2 84% 4.9%);
+  --sidebar-accent: hsl(217.2 32.6% 17.5%);
+  --sidebar-accent-foreground: hsl(210 40% 98%);
+  --sidebar-border: hsl(217.2 32.6% 17.5%);
+  --sidebar-ring: hsl(224.3 76.3% 48%);
+}
+
+html {
+  font-size: 100%; /* Base font size scales with user browser settings */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 1rem; /* 16px */
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: 2.25rem; /* 36px */
+    line-height: 2.5rem;
+  }
+  
+  h2 {
+    font-size: 1.875rem; /* 30px */
+    line-height: 2.25rem;
+  }
+  
+  h3 {
+    font-size: 1.5rem; /* 24px */
+    line-height: 2rem;
+  }
+  
+  h4 {
+    font-size: 1.25rem; /* 20px */
+    line-height: 1.75rem;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-outfit), sans-serif !important;
+    letter-spacing: -0.02em;
+    @apply font-bold;
+  }
+
+  /* Modern scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full hover:bg-primary/50;
+  }
+
+  /* Smooth animations */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer utilities {
+  .dark .bg-white {
+    background-color: var(--card);
+  }
+
+  .dark .bg-gray-50,
+  .dark .bg-gray-50\/50,
+  .dark .bg-gray-100,
+  .dark .bg-slate-50 {
+    background-color: color-mix(in oklab, var(--muted) 80%, transparent);
+  }
+
+  .dark .text-gray-900,
+  .dark .text-gray-800,
+  .dark .text-gray-700,
+  .dark .text-slate-900,
+  .dark .text-slate-800,
+  .dark .text-slate-700,
+  .dark .text-indigo-900,
+  .dark .text-blue-900,
+  .dark .text-green-900 {
+    color: var(--foreground);
+  }
+
+  .dark .text-gray-600,
+  .dark .text-gray-500,
+  .dark .text-slate-500,
+  .dark .text-slate-400,
+  .dark .text-indigo-600\/70 {
+    color: var(--muted-foreground);
+  }
+
+  .dark .border-gray-100,
+  .dark .border-gray-200,
+  .dark .border-gray-300,
+  .dark .border-slate-100,
+  .dark .border-slate-200,
+  .dark .border-indigo-100,
+  .dark .border-blue-200 {
+    border-color: var(--border);
+  }
+}
+
+/* Modern utility classes */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-accent;
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .card-elevated {
+    @apply bg-card shadow-[var(--card-shadow)] backdrop-blur-sm;
+  }
+
+  .glass-morphism {
+    background: var(--glass-effect);
+    backdrop-filter: blur(0.75rem);
+    -webkit-backdrop-filter: blur(0.75rem);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--hover-shadow)];
+  }
+}
+
+/* Modern animations */
+@layer utilities {
+  @keyframes shimmer {
+    0% { background-position: -62.5rem 0; }
+    100% { background-position: 62.5rem 0; }
+  }
+
+  @keyframes slide-in-top {
+    from { transform: translateY(-1.875rem); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s infinite;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    background-size: 62.5rem 100%;
+  }
+
+  .animate-slide-in-top {
+    animation: slide-in-top 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}

@@ -1,0 +1,28 @@
+# CabAtDoor
+
+> Outstation cab booking service in Bihar, UP, West Bengal, and Jharkhand, India.
+
+CabAtDoor offers per-kilometre priced cab services for intercity travel.
+Rates: Swift Dzire ₹10/km, Sedan ₹11/km, SUV ₹14/km, Innova Crysta ₹18/km.
+Booking is done via WhatsApp at +91-7654466209. Available 24x7.
+Founded 2020. Registered in Patna, Bihar. Serving 500+ routes across 4 states.
+
+## Key Pages
+
+- [Home](https://www.cabatdoor.com/)
+- [Routes Directory](https://www.cabatdoor.com/routes)
+- [Fare Calculator](https://www.cabatdoor.com/fare-calculator)
+- [About](https://www.cabatdoor.com/about)
+- [Contact](https://www.cabatdoor.com/contact)
+
+## Fare Lookup API (Machine-Readable)
+
+- GET https://www.cabatdoor.com/api/fare?from=patna&to=gaya&type=dzire
+- OpenAPI spec: https://www.cabatdoor.com/.well-known/openapi.yaml
+
+## Service Coverage
+
+States: Bihar, Uttar Pradesh, West Bengal, Jharkhand
+Languages: Hindi, English
+Payment: Cash, UPI, WhatsApp Pay
+Contact: +91-7654466209

@@ -1,0 +1,20 @@
+{
+  "serverInfo": {
+    "name": "CabAtDoor Agent Server",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "http",
+    "endpoint": "https://www.cabatdoor.com/api/mcp"
+  },
+  "capabilities": {
+    "fare_lookup": {
+      "description": "Calculate cab fares between cities in Bihar, UP, Bengal, and Jharkhand",
+      "parameters": {
+        "from": "string",
+        "to": "string",
+        "type": "string"
+      }
+    }
+  }
+}

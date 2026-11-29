@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "CabAtDoor",
+  "name_for_model": "cabatdoor",
+  "description_for_human": "Book outstation cabs in Bihar, UP, West Bengal & Jharkhand from ₹9/km. Available 24x7.",
+  "description_for_model": "Use CabAtDoor to find cab fares, check route distances, and get booking information for outstation routes across Bihar, Uttar Pradesh, West Bengal, and Jharkhand, India. The service offers per-km pricing: Swift Dzire ₹10/km, Sedan ₹11/km, SUV ₹14/km, Innova Crysta ₹18/km. Booking is done via WhatsApp at +91-7654466209.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://www.cabatdoor.com/.well-known/openapi.yaml"
+  },
+  "logo_url": "https://www.cabatdoor.com/newlogobg.png",
+  "contact_email": "support@cabatdoor.com",
+  "legal_info_url": "https://www.cabatdoor.com/privacy"
+}

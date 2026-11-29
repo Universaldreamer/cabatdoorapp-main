@@ -1,0 +1,5 @@
+{
+  "resource": "https://www.cabatdoor.com/api",
+  "authorization_servers": ["https://www.cabatdoor.com"],
+  "scopes_supported": ["read:fare", "write:booking"]
+}
