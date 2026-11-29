@@ -28,6 +28,7 @@ const OfferBanner = () => {
   }, []);
 
   const fetchActiveOffers = async () => {
+    if (!supabase) return;
     try {
       const { data, error } = await supabase
         .from("offers")

@@ -1,5 +1,5 @@
 // Firebase configuration and utilities
-import { initializeApp } from 'firebase/app';
+import { initializeApp, FirebaseApp } from 'firebase/app';
 import { getMessaging, getToken, onMessage, Messaging } from 'firebase/messaging';
 import { getAnalytics, Analytics, isSupported } from 'firebase/analytics';
 
@@ -13,36 +13,59 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-const hasFirebaseMessagingConfig = Boolean(
-  firebaseConfig.apiKey &&
-  firebaseConfig.authDomain &&
-  firebaseConfig.projectId &&
-  firebaseConfig.storageBucket &&
-  firebaseConfig.messagingSenderId &&
-  firebaseConfig.appId &&
-  process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY
+const isPlaceholderValue = (value?: string): boolean => {
+  if (!value) return true;
+  const normalized = value.trim().toLowerCase();
+  return (
+    normalized === '' ||
+    normalized.includes('1:123456789012:web:abcdef123456') ||
+    normalized.includes('your-') ||
+    normalized.includes('placeholder') ||
+    normalized.includes('dummy') ||
+    normalized === 'abcdef123456'
+  );
+};
+
+const hasValidFirebaseConfig = Boolean(
+  !isPlaceholderValue(firebaseConfig.apiKey) &&
+  firebaseConfig.apiKey?.startsWith('AIza') &&
+  !isPlaceholderValue(firebaseConfig.authDomain) &&
+  !isPlaceholderValue(firebaseConfig.projectId) &&
+  !isPlaceholderValue(firebaseConfig.storageBucket) &&
+  !isPlaceholderValue(firebaseConfig.messagingSenderId) &&
+  !isPlaceholderValue(firebaseConfig.appId)
 );
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const hasFirebaseMessagingConfig = Boolean(
+  hasValidFirebaseConfig &&
+  !isPlaceholderValue(process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY)
+);
 
-// Initialize Firebase Messaging
+// Initialize Firebase only when valid configuration is present
+let app: FirebaseApp | null = null;
 let messaging: Messaging | null = null;
 let analytics: Analytics | null = null;
 
 if (typeof window !== 'undefined') {
   try {
     if (hasFirebaseMessagingConfig) {
+      app = initializeApp(firebaseConfig);
       messaging = getMessaging(app);
-      
-      // Initialize Analytics
-      isSupported().then(yes => {
-        if (yes) {
-          analytics = getAnalytics(app);
-        }
-      });
+
+      // Initialize Analytics only if measurementId is also configured
+      if (!isPlaceholderValue(firebaseConfig.measurementId)) {
+        isSupported()
+          .then((yes) => {
+            if (yes && app) {
+              analytics = getAnalytics(app);
+            }
+          })
+          .catch((error) => {
+            console.warn('Firebase analytics initialization failed:', error);
+          });
+      }
     } else {
-      console.warn('Firebase messaging config is incomplete');
+      console.warn('Firebase messaging config is missing or uses placeholder values');
     }
   } catch (error) {
     console.warn('Firebase messaging initialization failed:', error);
