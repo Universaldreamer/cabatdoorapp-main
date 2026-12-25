@@ -114,16 +114,5 @@
     "tsx": "^4.20.6",
     "typescript": "^5",
     "typescript-eslint": "^8.38.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@firebase/util",
-      "@swc/core",
-      "core-js",
-      "esbuild",
-      "protobufjs",
-      "sharp",
-      "unrs-resolver"
-    ]
   }
 }
